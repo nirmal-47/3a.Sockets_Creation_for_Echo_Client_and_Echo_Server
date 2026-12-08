@@ -1,117 +1,72 @@
 # 3a.CREATION FOR ECHO CLIENT AND ECHO SERVER USING TCP SOCKETS
+## Developed By: Nirmal.M
+## Reg No: 212225040282
+
 # AIM
 To write a python program for creating Echo Client and Echo Server using TCP
 Sockets Links.
 ## ALGORITHM:
-## Algorithm for Server Program
-
-1. Start
-
-2. Import socket library
-
-3. Create a socket using socket()
-
-4. Bind the socket to address 'localhost' and port 8001
-
-5. Listen for incoming connections
-
-6. Display "Waiting for connection..."
-
-7. Accept the client connection
-
-8. Display connected client address
-
-9. Repeat the following steps:
-
-   • Receive message from client
-
-   • If message is "exit"
-
-        • Display "Client disconnected"
-
-        • Exit loop
-
-   • Display client message
-
-   • Get reply from server user
-
-   • Send reply to client
-
-10. Close client socket
-
-11. Close server socket
-
-12. Stop
-
-## Algorithm for Client Program
-
-1. Start
-
-2. Import socket library
-
-3. Create a socket using socket()
-
-4. Connect to server using 'localhost' and port 8001
-
-5. Repeat the following steps:
-
-   • Get message from user
-
-   • Send message to server
-
-   • If message is "exit"
-
-       • Display "Disconnected"
-
-       • Exit loop
-
-   • Receive reply from server
-
-   • Display server reply
-
-6. Close socket
-
-7. Stop
+1. Import the necessary modules in python
+2. Create a socket connection to using the socket module.
+3. Send message to the client and receive the message from the client using the Socket module in
+ server .
+4. Send and receive the message using the send function in socket.
 ## PROGRAM
-## Server
-```
+### Server.py
+```py
 import socket
-s=socket.socket()
-s.bind(('localhost', 8001))
-s.listen(1)
-print("Waiting for connection...")
-c, addr=s.accept()
-print("Connected to", addr)
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(5)
+
+print("Echo Server waiting for client...")
+
+c, addr = s.accept()
+print("Client connected:", addr)
+
 while True:
-    clientMessage=c.recv(1024).decode()
-    if clientMessage=="exit":
-        print("Client disconnected")
+    data = c.recv(1024).decode()
+
+    if not data:
         break
-    print("Client >", clientMessage)
-    reply = input("Server > ")
-    c.send(reply.encode())
+
+    print("Received from client:", data)
+
+    c.send(data.encode())
+
 c.close()
 s.close()
 ```
-## Client
-```
- import socket
-s=socket.socket()
-s.connect(('localhost', 8001))
+### Client.py
+```py
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 8000))
+
+print("Connected to Echo Server")
+
 while True:
-    msg=input("Client > ")
-    s.send(msg.encode())
-    if msg=="exit":
-        print("Disconnected")
+    msg = input("Enter a message: ")
+
+    if msg.lower() == "exit":
         break
-    print("Server >", s.recv(1024).decode())
+
+    s.send(msg.encode())
+
+    data = s.recv(1024).decode()
+
+    print("Echo from server:", data)
+
 s.close()
 ```
+
 ## OUPUT
-## Server Output:
-![alt text](<Screenshot 2026-02-12 114636.png>)
-## Client Output:
-![alt text](<Screenshot 2026-02-12 114608.png>)
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/b2819238-d299-4d68-b0a9-bc793ad6d727" />
+
+
 ## RESULT
 Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links 
 was successfully created and executed.
